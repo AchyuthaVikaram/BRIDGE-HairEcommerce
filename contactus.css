@@ -1,0 +1,786 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+}
+:root{
+    --white:#fff;
+    --black:#000;
+    --gold:#c59d5f;
+}
+body{
+    font-family: "Montserrat", sans-serif;
+    width: 100vw;
+    min-height: 100vh;
+    background-image: url("images/backdrop3.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+}
+
+/* Navbar Styles */
+.navbar{
+    background:rgba(0, 0, 0, 0.7);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    font-family: "Montserrat";
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+.nav-link,.navbar-brand{
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 450;
+    font-size:0.9rem;
+}
+.nav-link{
+    margin: 0 15px;
+    transition: all 0.3s ease;
+}
+.navbar-brand{
+    letter-spacing:14px;
+    font-weight: 500;
+}
+.navbar-brand span{
+    border:2px solid white;
+    margin-right: 15px;
+    padding:5px 0;
+    padding-left: 10px;
+    transition: all 0.3s ease;
+}
+.nav-link:hover{
+    border-bottom: 2px solid var(--white);
+    color: var(--white);
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+.navbar-brand:hover{
+    color: var(--white);
+}
+.navbar-brand:hover span{
+    background-color: var(--gold);
+    border-color: var(--gold);
+}
+.navbar-toggler-icon{
+  color:white;
+}
+/* Tablet and below */
+@media (max-width:998px) {
+  .navbar-nav{
+    width:30%;
+    background-color: rgba(0, 0,0,0.3);
+    backdrop-filter: blur(10px);
+  }
+  .navbar-toggler:focus{
+    box-shadow: none;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width:768px) {
+  .navbar-nav{
+    width:35%;
+    background-color: rgba(0, 0,0,0.3);
+    backdrop-filter: blur(10px);
+  }
+  .navbar-brand{
+    letter-spacing: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width:576px) {
+  .navbar-nav{
+    width:50%;
+    background-color: rgba(0, 0,0,0.3);
+    backdrop-filter: blur(10px);
+    margin-right: 10px;
+  }
+  .navbar-brand{
+    letter-spacing: 5px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width:400px) {
+  .navbar-nav{
+    width:60%;
+    background-color: rgba(0, 0,0,0.3);
+    backdrop-filter: blur(10px);
+    margin-right: 10px;
+  }
+  .navbar-toggler:focus{
+    box-shadow: none;
+  }
+  .navbar-brand{
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+  }
+}
+/* Hero Section */
+.hero-section {
+    margin-top: 80px;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    color: var(--gold);
+    font-family: "Cedarville Cursive", cursive;
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: slideDown 1s ease-out;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    animation: slideFromLeft 1s ease-out;
+}
+
+.hero-description {
+    font-size: 1rem;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    opacity: 0.9;
+    animation: slideFromBottom 1s ease-out;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideFromLeft {
+    0% {
+        transform: translateX(-500px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideFromBottom {
+    0% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes floatAnimation {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Quick Contact Bar */
+.quick-contact-bar {
+    background-color:black ;
+    padding: 40px 0;
+}
+
+.quick-contact-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.quick-contact-item {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    transition: all 0.3s ease;
+    animation: floatAnimation 3s ease-in-out infinite;
+}
+
+.quick-contact-item:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.quick-contact-item:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.quick-icon {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.quick-label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.quick-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Contact Section */
+.contact-section {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 80px 0;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    color: white;
+}
+
+.section-subtitle {
+    color: var(--gold);
+    font-family: "Cedarville Cursive", cursive;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+}
+
+/* Contact Content Grid */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* Contact Info Side */
+.contact-info {
+    color: white;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(197, 157, 95, 0.3);
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    animation: slideFromLeft 0.8s ease-out;
+}
+
+.contact-info:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--gold);
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(197, 157, 95, 0.3);
+}
+
+.contact-info h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    color: var(--gold);
+}
+
+.contact-info p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background: rgba(197, 157, 95, 0.1);
+    transform: translateX(10px);
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.info-text {
+    flex: 1;
+}
+
+.info-label {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.info-value {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Contact Form Side */
+.contact-form-wrapper {
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideFromBottom 0.8s ease-out;
+    transition: all 0.4s ease;
+}
+
+.contact-form-wrapper:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 50px rgba(197, 157, 95, 0.4);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--black);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #ddd;
+    background: white;
+    font-size: 1rem;
+    font-family: "Montserrat", sans-serif;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 157, 95, 0.1);
+    transform: translateY(-2px);
+}
+
+
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px 40px;
+    background: var(--black);
+    color: white;
+    border: 2px solid var(--black);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+
+.submit-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(197, 157, 95, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+/* Map Section */
+.map-section {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 80px 0;
+}
+
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.map-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 8px;
+    margin-bottom: 40px;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+}
+
+.map-placeholder:hover {
+    background: rgba(0, 0, 0, 0.7);
+    border-color: white;
+}
+
+
+
+/* Footer */
+footer{
+    background-color: #000;
+    padding:50px;
+}
+.footer{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap:30px;
+}
+
+.footer-section p{
+    margin: 10px;
+}
+.footer-section h2{
+    margin: 20px;
+    margin-top:0;
+    margin-left:10px;
+    font-size:1rem;
+    color: white;
+}
+.footer-section p{
+    color: gray;
+    margin-top:10px;
+    transition: all 0.3s ease;
+}
+.footer-section p:hover{
+    color: var(--gold);
+    transform: translateX(5px);
+}
+.footer-hearts{
+    margin-top:30px;
+    text-align: center;
+    color: gray;
+}
+
+
+
+/* Tablet */
+@media (max-width: 992px) {
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        letter-spacing: 10px;
+    }
+    
+    .hero-subtitle {
+        font-size: 2rem;
+    }
+    
+    .map-placeholder{
+        height: 350px;
+    }
+}
+
+/* Mobile landscape */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.8rem;
+        letter-spacing: 5px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.8rem;
+    }
+    
+    .hero-section{
+        height: 50vh;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        letter-spacing: 5px;
+    }
+    
+    .section-subtitle{
+        font-size: 1.5rem;
+    }
+    
+    .contact-info, .contact-form-wrapper {
+        padding: 30px;
+    }
+    
+    .quick-contact-content {
+        flex-direction: column;
+    }
+    
+    .quick-icon{
+        font-size: 2rem;
+    }
+    
+    .map-placeholder{
+        height: 300px;
+        font-size: 1rem;
+    }
+    
+    .map-section{
+        padding: 60px 0;
+    }
+}
+
+/* Mobile portrait */
+@media (max-width:576px){
+    .hero-title {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    
+    .hero-section{
+        height: 40vh;
+    }
+    
+    .hero-subtitle {
+        font-size:1.3rem;
+    }
+    
+    .hero-description{
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+    }
+    
+    .quick-icon{
+        font-size:1.8rem;
+    }
+    
+    .quick-value{
+        font-size:0.95rem;
+    }
+    
+    .quick-label{
+        font-size: 0.7rem;
+    }
+    
+    .contact-form-wrapper, .contact-info{
+        padding: 20px;
+    }
+    
+    .contact-container{
+        padding: 10px;
+    }
+    
+    .section-title{
+        font-size: 1.5rem;
+        letter-spacing: 3px;
+    }
+    
+    .section-subtitle{
+        font-size: 1.2rem;
+    }
+    
+    .contact-info h2{
+        font-size: 1.5rem;
+        letter-spacing: 3px;
+    }
+    
+    .info-item{
+        padding: 10px;
+        margin: 15px 0;
+    }
+    
+    .info-icon{
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    
+    .form-label{
+        font-size: 0.8rem;
+    }
+    
+    .form-control{
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .submit-btn{
+        padding: 12px 30px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+    }
+    
+    .map-title{
+        font-size: 1.5rem;
+        letter-spacing: 5px;
+    }
+    
+    .map-placeholder{
+        height: 250px;
+        font-size: 0.85rem;
+    }
+    
+    .map-section{
+        padding: 50px 0;
+    }
+    
+    .footer-section h2{
+        font-size:0.9rem;
+    }
+    
+    footer{
+        font-size:0.7rem;
+        padding:30px 15px;
+    }
+    
+    .footer-para,.info-sec{
+        width:100% !important;
+    }
+    
+    .footer-hearts{
+        font-size: 0.65rem;
+    }
+}
+
+/* Small mobile */
+@media (max-width:400px){
+    .hero-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .hero-subtitle {
+        font-size:1rem;
+    }
+    
+    .hero-description{
+        font-size: 0.75rem;
+    }
+    
+    .hero-section{
+        height: 35vh;
+    }
+    
+    .quick-icon{
+        font-size:1.5rem;
+    }
+    
+    .quick-value{
+        font-size:0.85rem;
+    }
+    
+    .section-title{
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+    
+    .contact-info h2{
+        font-size: 1.2rem;
+    }
+    
+    .map-title{
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+    }
+    
+    .map-placeholder{
+        height: 200px;
+        font-size: 0.75rem;
+    }
+    
+    .footer-section h2{
+        font-size:0.8rem;
+    }
+    
+    footer{
+        font-size:0.65rem;
+    }
+}
